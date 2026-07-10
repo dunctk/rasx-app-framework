@@ -23,6 +23,30 @@ Askama supplies typed server-rendered HTML, while SeaORM supplies entities, rela
 
 If `$apple-design` is unavailable, the bundled visual-system reference includes the essential fallback constraints.
 
+## Design style
+
+These browser-rendered examples use generic sample data. They show the visual grammar rather than a fixed product template.
+
+### Operator overview
+
+Dense navigation, semantic metrics, a prioritized intent feed, and visible SQLite/WAL runtime health.
+
+![RASX operator overview](assets/screenshots/operator-overview.png)
+
+### Signal pipeline
+
+A compact comparison-first board where green means ready, amber means review, and blue means work in progress.
+
+![RASX signal pipeline](assets/screenshots/signal-pipeline.png)
+
+### Human approval workspace
+
+Source evidence, editable generated output, and the final human commitment are kept visibly separate.
+
+![RASX human approval workspace](assets/screenshots/approval-workspace.png)
+
+The reproducible HTML specimen is available at [`assets/style-showcase.html`](assets/style-showcase.html).
+
 ## Install
 
 Clone the repository into your Codex skills directory:
@@ -52,6 +76,8 @@ SKILL.md                           Core workflow and triggering rules
 agents/openai.yaml                Skill-list metadata and default prompt
 references/rust-htmx-sqlite.md    Backend, persistence, and HTMX architecture
 references/visual-system.md       Console design and Apple-inspired interaction craft
+assets/style-showcase.html        Reproducible design specimen
+assets/screenshots/               Browser-rendered design examples
 LICENSE                            MIT license
 ```
 

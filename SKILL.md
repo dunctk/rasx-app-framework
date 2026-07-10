@@ -23,6 +23,7 @@ If `$apple-design` is unavailable, state that briefly and use the fallback Apple
 
 - Read [references/visual-system.md](references/visual-system.md) for any UI build, redesign, component, CSS, interaction, or design review.
 - Read [references/rust-htmx-sqlite.md](references/rust-htmx-sqlite.md) for any Axum, Askama, HTMX, SeaORM, SQLite, schema, handler, or persistence work.
+- Use `assets/style-showcase.html` as a concrete visual specimen when a build benefits from a starting point. Adapt its grammar to the host product; do not copy it as a fixed template.
 - Read both for full-stack features. Do not load a reference that the task does not need.
 
 ## Establish the Contract
