@@ -1,5 +1,7 @@
 # RASX App Framework
 
+[![skills.sh](https://skills.sh/b/dunctk/rasx-app-framework)](https://skills.sh/dunctk/rasx-app-framework)
+
 RASX is a Codex skill for building calm, high-density web applications with a small, durable Rust stack.
 
 ## What RASX means
@@ -49,7 +51,13 @@ The reproducible HTML specimen is available at [`assets/style-showcase.html`](as
 
 ## Install
 
-Clone the repository into your Codex skills directory:
+Install with the open [`skills`](https://github.com/vercel-labs/skills) CLI:
+
+```bash
+npx skills add dunctk/rasx-app-framework
+```
+
+Or clone the repository directly into your Codex skills directory:
 
 ```bash
 git clone https://github.com/dunctk/rasx-app-framework.git \
