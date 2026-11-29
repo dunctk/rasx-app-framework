@@ -1,11 +1,11 @@
 ---
 name: rasx-app-framework
-description: Design, build, or review dense dark operator applications using Rust, Axum, Askama, HTMX, SeaORM, and SQLite in WAL mode. Use for SaaS dashboards, internal tools, admin consoles, signal-monitoring products, server-rendered CRUD workflows, HTMX fragment interactions, SQLite-backed Axum architecture, or interfaces described as X Developer Console-inspired with Apple-like feedback, motion, materials, typography, and accessibility.
+description: Design, build, or review dense dark operator applications using Rust, Axum, Askama, HTMX, SeaORM, SQLite in WAL mode, and Basecoat UI. Use for SaaS dashboards, internal tools, admin consoles, signal-monitoring products, server-rendered CRUD workflows, HTMX fragment interactions, SQLite-backed Axum architecture, or interfaces described as X Developer Console-inspired with Apple-like feedback, motion, materials, typography, and accessibility.
 ---
 
 # RASX App Framework
 
-Build calm, high-density web applications that feel immediate without becoming JavaScript-heavy SPAs. Use Rust + Axum + SQLite + htmX as the spine, with Askama for typed HTML and SeaORM for persistence.
+Build calm, high-density web applications that feel immediate without becoming JavaScript-heavy SPAs. Use Rust + Axum + SQLite + htmX as the spine, with Askama for typed HTML and SeaORM for persistence. Use Basecoat UI (Tailwind + semantic HTML and minimal vanilla JavaScript) for new UI components; prefer square or subtly rounded corners, not pill-heavy layouts. Public content-first sites may use a light/neutral theme rather than the dark operator shell.
 
 ## Compose with Apple Design
 
@@ -21,6 +21,7 @@ If `$apple-design` is unavailable, state that briefly and use the fallback Apple
 
 ## Load the Right References
 
+- Read [references/basecoat.md](references/basecoat.md) for all new UI and Basecoat integration, theme tokens, corner geometry, static asset build and HTMX lifecycle.
 - Read [references/visual-system.md](references/visual-system.md) for any UI build, redesign, component, CSS, interaction, or design review.
 - Read [references/rust-htmx-sqlite.md](references/rust-htmx-sqlite.md) for any Axum, Askama, HTMX, SeaORM, SQLite, schema, handler, or persistence work.
 - Use `assets/style-showcase.html` as a concrete visual specimen when a build benefits from a starting point. Adapt its grammar to the host product; do not copy it as a fixed template.
@@ -67,7 +68,7 @@ Implement one complete operator action at a time:
 4. Add the Axum handler and typed Askama view model.
 5. Render the full-page state.
 6. Extract a self-contained fragment and wire its HTMX request.
-7. Style it with existing tokens and explicit status semantics.
+7. Style it with Basecoat primitives, existing tokens, restrained corner radius and explicit status semantics.
 8. Add immediate feedback, keyboard/focus behavior, and reduced-motion handling.
 9. Test the persistence, handler, rendered state, and fragment replacement.
 
@@ -98,6 +99,8 @@ Run the repository's formatter, targeted tests, full test or check command in pr
 
 Reject the result if any of these are true:
 
+- new components bypass Basecoat without a documented reason, or ordinary surfaces use large radii/pill shapes instead of the shared geometry;
+- Basecoat controllers duplicate on HTMX swaps or restored history;
 - the UI looks polished but does not expose current system state;
 - the feature works only with JavaScript when a normal form or link could provide a fallback;
 - a fragment swap loses its target, focus, event bindings, or accessible name;
