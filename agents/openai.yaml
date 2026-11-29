@@ -1,4 +1,4 @@
 interface:
   display_name: "RASX App Framework"
-  short_description: "Build tactile Rust and HTMX applications"
-  default_prompt: "Use $rasx-app-framework to design and build a dense, tactile operator application with Axum, Askama, SeaORM, SQLite WAL, HTMX, and $apple-design."
+  short_description: "Build near-square Rust, HTMX and Basecoat UIs"
+  default_prompt: "Use $rasx-app-framework to design and build a dense, tactile operator application with Axum, Askama, SeaORM, SQLite WAL, HTMX, Basecoat UI, near-square corners, and $apple-design."
