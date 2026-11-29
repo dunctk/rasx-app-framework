@@ -11,7 +11,7 @@ RASX is a Codex skill for building calm, high-density web applications with a sm
 - **S** — SQLite
 - **X** — htmX
 
-Askama supplies typed server-rendered HTML, while SeaORM supplies entities, relationships, queries, migrations, and transactions. Together, the stack favors fast operator workflows without requiring a JavaScript-heavy SPA.
+Askama supplies typed server-rendered HTML, while SeaORM supplies entities, relationships, queries, migrations, and transactions. Together, the stack favors fast operator workflows without requiring a JavaScript-heavy SPA. [Basecoat UI](https://basecoatui.com/) provides accessible semantic HTML components and a small vanilla-JS interaction layer, with Tailwind compiled into static assets.
 
 ## What the skill covers
 
@@ -19,6 +19,7 @@ Askama supplies typed server-rendered HTML, while SeaORM supplies entities, rela
 - Askama pages and self-contained HTMX fragments
 - SeaORM entities, tenant-safe queries, transitions, and event history
 - SQLite WAL configuration, connection PRAGMAs, short transactions, and operational safety
+- Basecoat components, square or subtly rounded geometry (0–4px typical; 6px max for ordinary panels), and a shared theme
 - Dense dark operator interfaces inspired by the information hierarchy of the X Developer Console—not its branding or trade dress
 - Semantic status colors, responsive console layouts, accessible controls, and human approval paths
 - `$apple-design` composition for immediate feedback, motion, materials, typography, user agency, and reduced-motion behavior
@@ -27,7 +28,7 @@ If `$apple-design` is unavailable, the bundled visual-system reference includes 
 
 ## Design style
 
-These browser-rendered examples use generic sample data. They show the visual grammar rather than a fixed product template.
+These browser-rendered examples use generic sample data and show the original visual grammar rather than a fixed product template. Screenshots are legacy specimens; use the current near-square geometry and Basecoat component guidance in [references/basecoat.md](references/basecoat.md). The HTML specimen has been adjusted to the new geometry; it is not a Basecoat integration demo.
 
 ### Operator overview
 
@@ -72,7 +73,7 @@ Invoke it directly in a prompt:
 
 ```text
 Use $rasx-app-framework and $apple-design to build an operator dashboard
-with Axum, Askama, SeaORM, SQLite WAL, and HTMX.
+with Axum, Askama, SeaORM, SQLite WAL, HTMX and Basecoat.
 ```
 
 The skill guides work in vertical slices: model the record, implement tenant-safe persistence, render the full page, add bounded HTMX interactions, apply the visual system, and verify the complete workflow.
@@ -84,6 +85,7 @@ SKILL.md                           Core workflow and triggering rules
 agents/openai.yaml                Skill-list metadata and default prompt
 references/rust-htmx-sqlite.md    Backend, persistence, and HTMX architecture
 references/visual-system.md       Console design and Apple-inspired interaction craft
+references/basecoat.md            Basecoat integration, themes and near-square geometry
 assets/style-showcase.html        Reproducible design specimen
 assets/screenshots/               Browser-rendered design examples
 LICENSE                            MIT license
