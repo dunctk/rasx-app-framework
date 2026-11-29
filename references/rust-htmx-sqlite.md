@@ -22,6 +22,7 @@ Use the stack as a coherent server-rendered system:
 - **HTMX** requests and replaces bounded server-rendered fragments.
 - **SeaORM** models records, relationships, typed queries, and transactions.
 - **SQLite in WAL mode** provides a small operational database with concurrent readers and serialized writes.
+- **Basecoat UI / Tailwind** supplies semantic HTML component markup, shared style tokens and only necessary vanilla-JS controllers. Build and self-host CSS/JS assets; see [Basecoat reference](basecoat.md). No Node runtime is required.
 - **Small JavaScript** handles local preferences, keyboard commands, drag behavior, or advanced gesture mechanics.
 
 Do not duplicate domain rules across handlers, templates, and JavaScript. Keep invariants in Rust and the database.
@@ -48,8 +49,9 @@ templates/feature/
   records.html
   _records_fragment.html
 static/
-  console.css
+  app.css              compiled Basecoat/Tailwind/theme
   htmx.min.js
+  basecoat.js          pinned optional component runtime
 ```
 
 Split files when a module becomes hard to scan; do not centralize thousands of lines of unrelated handlers in one file.
@@ -149,6 +151,7 @@ Follow these rules:
 - Avoid firing state-changing work from `GET`.
 - Avoid out-of-band swaps until a single response truly must update multiple distant regions.
 - Keep fragment endpoints independently testable.
+- Verify Basecoat initialization after swaps and history restore using the pinned release's documented lifecycle; no duplicated handlers or runtime script in fragments.
 
 For a successful full-page form, redirect with a Post/Redirect/Get flow. For an HTMX mutation, return the updated fragment or use an intentional redirect header. Render validation errors next to the fields and preserve submitted values.
 
