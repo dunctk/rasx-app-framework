@@ -23,7 +23,7 @@ The intended feeling is calm control:
 - agent-capable, but human-operated;
 - polished through feedback and typography, not ornamental effects.
 
-Marketing surfaces may use radar atmosphere and stronger gradients. Authenticated app surfaces should be flatter, quieter, and optimized for repeated daily use.
+Use [Basecoat UI](basecoat.md) as the greenfield component foundation. Public-facing SEO/comparison products may use an accessible light or neutral theme; the dark operator shell is an operator default, not a universal product requirement. Marketing surfaces may use radar atmosphere and stronger gradients. Authenticated app surfaces should be flatter, quieter, and optimized for repeated daily use.
 
 ## Visual Tokens
 
@@ -31,6 +31,11 @@ Start with the host project's tokens. For a new console, use this baseline and t
 
 ```css
 :root {
+  --radius: 0.25rem;
+  --rasx-radius-flat: 0;
+  --rasx-radius-control: 0.25rem;
+  --rasx-radius-panel: 0.25rem;
+  --rasx-radius-max: 0.375rem;
   --bg: #000000;
   --bg-raised: #080808;
   --surface: #111111;
@@ -82,7 +87,7 @@ Baseline dimensions:
 - top bar: about `4.5rem` high;
 - side navigation: `14–15rem` expanded and `4.5–5rem` collapsed;
 - page padding: `1.25–1.75rem`;
-- panel radius: `0.75–1rem`;
+- panel radius: `0–4px` typical, `6px` maximum for ordinary panels; adjoining regions and data grids are square;
 - compact control height: `2.25–2.75rem`;
 - gap rhythm: `0.5rem`, `0.75rem`, `1rem`, `1.5rem`.
 
@@ -118,7 +123,7 @@ Group links by operator job, not implementation module. Show the active route wi
 
 ### Search and command entry
 
-Use a prominent rounded field in the top bar when cross-product search or command access exists. Do not render a fake enabled input. If a feature is not implemented, mark it disabled and avoid implying functionality.
+Use a prominent near-square field in the top bar when cross-product search or command access exists. Do not render a fake enabled input. If a feature is not implemented, mark it disabled and avoid implying functionality.
 
 ### Metric tiles
 
@@ -130,7 +135,7 @@ Favor aligned rows over isolated cards when users must compare repeated fields. 
 
 ### Filters
 
-Use a segmented control for mutually exclusive views and chips for composable filters. Reflect active state with background, contrast, and `aria-selected`/`aria-current`, not color alone.
+Use a segmented control for mutually exclusive views and compact rectangular chips for composable filters. Reflect active state with background, contrast, and `aria-selected`/`aria-current`, not color alone.
 
 ### Pipeline and workflow state
 
@@ -235,7 +240,7 @@ Do not remove useful status feedback under reduced motion. Replace movement with
 
 - generic purple gradients, centered hero-plus-three-cards layouts, robot imagery, and decorative AI sparkles;
 - neon grids, scanlines, and glow on authenticated work surfaces;
-- excessive rounded cards where rows or sections would compare better;
+- decorative pills and large rounded cards; use square structural regions, 2–4px controls, 4px panels and at most 6px for ordinary surfaces; genuine circular indicators and avatars are exceptions;
 - animated counters, pulsing status that is not live, or looping motion competing with work;
 - icon-only controls without accessible names;
 - low-contrast gray text justified as an aesthetic;
@@ -244,6 +249,7 @@ Do not remove useful status feedback under reduced motion. Replace movement with
 ## Review Checklist
 
 - Can the operator identify current status and next action in five seconds?
+- Do Basecoat component styles follow shared near-square geometry, including mobile/HTMX states?
 - Does every accent color carry a stable meaning?
 - Is repeated information aligned for comparison?
 - Does interaction feedback begin immediately?
